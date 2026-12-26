@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+google-genai
+sqlalchemy
+pymysql
+pydantic
+pydantic-settings
+scikit-learn
+numpy
+pandas
+python-multipart
+pymupdf
+passlib[bcrypt]

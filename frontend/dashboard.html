@@ -1,0 +1,726 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your personalized CareerPilot AI student dashboard.">
+    <meta name="theme-color" content="#090d1b">
+
+    <title>Student Dashboard | CareerPilot AI</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">✦</span>
+            CareerPilot <span>AI</span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#overview" class="nav-item active">
+                <span>⌂</span> Overview
+            </a>
+
+            <a href="#career-dna" class="nav-item">
+                <span>✧</span> Career DNA
+            </a>
+
+            <!-- NEW: CAREER ASSESSMENT -->
+            <a href="assessment.html" class="nav-item">
+                <span>▣</span> Career Assessment
+            </a>
+
+            <a href="#careers" class="nav-item">
+                <span>◈</span> Explore Careers
+            </a>
+
+            <a href="#skills" class="nav-item">
+                <span>⌁</span> Skill Gap Analysis
+            </a>
+
+            <a href="roadmap.html" class="nav-item">
+                <span>↗</span> My Roadmap
+            </a>
+
+            <!-- AI MENTOR LINK -->
+            <a href="mentor.html" class="nav-item">
+                <span>✦</span> AI Career Mentor
+            </a>
+
+            <a href="#resume" class="nav-item">
+                <span>▤</span> Resume Analyzer
+            </a>
+
+            <a href="#simulator" class="nav-item">
+                <span>⇄</span> What-If Simulator
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="index.html" class="nav-item">
+                <span>⌂</span> Back to Website
+            </a>
+
+            <button class="logout-button" id="logoutButton" type="button">
+                <span>↪</span> Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="overview">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open menu">
+                ☰
+            </button>
+
+            <div class="breadcrumb">
+                Workspace <span>/</span> Overview
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="status-badge">
+                    <span></span> Personal Dashboard
+                </div>
+
+                <div class="user-avatar" id="userAvatar">CP</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div>
+
+                <span class="section-tag">YOUR CAREER JOURNEY</span>
+
+                <h1>
+                    Welcome back, <span id="studentName">Student</span> 👋
+                </h1>
+
+                <p>
+                    Your future is built one step at a time.
+                    Let's make today's progress count.
+                </p>
+
+            </div>
+
+            <div class="welcome-date">
+
+                <span>TODAY</span>
+                <strong id="currentDate">Loading...</strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK STATS -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-icon purple">✦</span>
+                    <span class="stat-label">CAREER PROFILE</span>
+                </div>
+
+                <h2 id="careerProfileStatus">Loading...</h2>
+
+                <p id="careerProfileDescription">
+                    Checking your Career DNA profile.
+                </p>
+
+                <a href="assessment.html" id="careerProfileLink">
+                    View your profile →
+                </a>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-icon blue">◈</span>
+                    <span class="stat-label">CAREER MATCHES</span>
+                </div>
+
+                <h2 id="careerMatchesStatus">Discover</h2>
+
+                <p id="careerMatchesDescription">
+                    Find career paths aligned with your interests.
+                </p>
+
+                <a href="#careers">
+                    Explore careers →
+                </a>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-icon green">⌁</span>
+                    <span class="stat-label">SKILL DEVELOPMENT</span>
+                </div>
+
+                <h2 id="skillDevelopmentStatus">Get Started</h2>
+
+                <p id="skillDevelopmentDescription">
+                    Understand your current skill strengths.
+                </p>
+
+                <a href="#skills">
+                    Analyze skills →
+                </a>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-icon orange">↗</span>
+                    <span class="stat-label">LEARNING ROADMAP</span>
+                </div>
+
+                <h2 id="roadmapStatus">90 Days</h2>
+
+                <p id="roadmapDescription">
+                    Your personalized roadmap starts after assessment.
+                </p>
+
+                <a href="roadmap.html">
+                    View full roadmap →
+                </a>
+
+            </article>
+
+        </section>
+
+
+        <!-- MAIN DASHBOARD GRID -->
+        <section class="dashboard-grid">
+
+            <!-- CAREER DNA -->
+            <article class="panel career-panel" id="career-dna">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="section-tag">STEP 01</span>
+                        <h2>Discover Your Career DNA</h2>
+                    </div>
+
+                    <span class="panel-icon">✧</span>
+
+                </div>
+
+                <p>
+                    Tell us about your interests, strengths, skills and goals.
+                    Our career intelligence system will help identify suitable
+                    career directions.
+                </p>
+
+                <div class="discovery-features">
+
+                    <div>✓ Interest and personality discovery</div>
+                    <div>✓ Existing skills and strengths</div>
+                    <div>✓ Education and career preferences</div>
+
+                </div>
+
+                <a href="assessment.html"
+                   class="primary-button"
+                   id="assessmentAction">
+
+                    Complete Career Assessment →
+
+                </a>
+
+            </article>
+
+
+            <!-- PROFILE CARD -->
+            <article class="panel profile-panel">
+
+                <div class="profile-top">
+
+                    <div class="large-avatar" id="profileAvatar">
+                        CP
+                    </div>
+
+                    <div>
+
+                        <span class="section-tag">YOUR ACCOUNT</span>
+
+                        <h2 id="profileName">Student</h2>
+
+                        <p id="profileEmail">Loading profile...</p>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-divider"></div>
+
+                <div class="profile-detail">
+
+                    <span>Account status</span>
+
+                    <strong>
+                        <span class="online-dot"></span> Active
+                    </strong>
+
+                </div>
+
+                <div class="profile-detail">
+
+                    <span>Platform</span>
+                    <strong>CareerPilot AI</strong>
+
+                </div>
+
+                <p class="profile-note">
+                    Your career journey starts with understanding yourself.
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- CAREER EXPLORATION -->
+        <section class="content-section" id="careers">
+
+            <div class="section-title-row">
+
+                <div>
+                    <span class="section-tag">AI-POWERED CAREER DISCOVERY</span>
+
+                    <h2>Your Personalized Career Recommendations</h2>
+
+                    <p>
+                        Career paths selected according to your skills,
+                        interests and strengths.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="recommendation-toolbar">
+
+                <p id="recommendationStatus" aria-live="polite">
+                    Loading your personalized recommendations...
+                </p>
+
+                <button
+                    id="refreshRecommendations"
+                    class="secondary-button"
+                    type="button">
+
+                    ↻ Refresh Recommendations
+
+                </button>
+
+            </div>
+
+
+            <div class="career-cards" id="careerRecommendations">
+
+                <article class="career-card loading-card">
+
+                    <div class="loading-spinner"></div>
+
+                    <h3>Analyzing your profile...</h3>
+
+                    <p>
+                        Our career intelligence engine is finding suitable career paths.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SKILL GAP ANALYSIS -->
+        <section class="content-section" id="skills">
+
+            <div class="section-title-row">
+
+                <div>
+
+                    <span class="section-tag">UNDERSTAND YOUR STRENGTHS</span>
+
+                    <h2>Skill Gap Intelligence</h2>
+
+                    <p>
+                        Discover your existing skills and the skills you
+                        need to develop for your recommended career.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <article class="panel skill-gap-panel" id="skillGapContent">
+
+                <div class="loading-spinner"></div>
+
+                <h3>Analyzing your skills...</h3>
+
+                <p>
+                    Preparing your personalized skill gap analysis.
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- PERSONALIZED LEARNING ROADMAP -->
+        <section class="content-section" id="roadmap">
+
+            <div class="section-title-row">
+
+                <div>
+
+                    <span class="section-tag">YOUR PERSONAL GROWTH PLAN</span>
+
+                    <h2>My Learning Roadmap</h2>
+
+                    <p>
+                        A personalized 90-day learning journey based on
+                        your recommended career and skill gaps.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <article class="panel roadmap-panel">
+
+                <div class="roadmap-step">
+
+                    <div class="roadmap-number">01</div>
+
+                    <div>
+                        <h3>Build Your Career Profile</h3>
+                        <p>
+                            Identify your interests, strengths, existing
+                            skills and career goals.
+                        </p>
+                    </div>
+
+                    <span class="step-status">Assessment</span>
+
+                </div>
+
+
+                <div class="roadmap-step">
+
+                    <div class="roadmap-number">02</div>
+
+                    <div>
+                        <h3>Identify Your Skill Gaps</h3>
+                        <p>
+                            Discover which skills you need to develop
+                            for your recommended career.
+                        </p>
+                    </div>
+
+                    <span class="step-status">Analysis</span>
+
+                </div>
+
+
+                <div class="roadmap-step">
+
+                    <div class="roadmap-number">03</div>
+
+                    <div>
+                        <h3>Follow Your Personalized Learning Plan</h3>
+                        <p>
+                            Complete weekly tasks, learn new technologies,
+                            build projects and track your progress.
+                        </p>
+                    </div>
+
+                    <span class="step-status">90 Days</span>
+
+                </div>
+
+
+                <a href="roadmap.html" class="primary-button">
+                    Open My Full Learning Roadmap →
+                </a>
+
+            </article>
+
+        </section>
+
+
+        <!-- AI CAREER MENTOR -->
+        <section class="content-section" id="mentor">
+
+            <div class="section-title-row">
+
+                <div>
+
+                    <span class="section-tag">YOUR PERSONAL GUIDE</span>
+
+                    <h2>AI Career Mentor</h2>
+
+                    <p>
+                        Get personalized guidance for your learning
+                        and career decisions.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <article class="panel future-panel">
+
+                <div class="future-icon">✦</div>
+
+                <div>
+
+                    <h3>Your Personal AI Mentor is Ready!</h3>
+
+                    <p>
+                        Ask questions about career paths, programming,
+                        technical interviews, projects and learning roadmaps.
+                        Get AI-powered guidance based on your Career DNA profile.
+                    </p>
+
+                    <a href="mentor.html" class="primary-button">
+                        Start Chatting with AI Mentor →
+                    </a>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+<!-- RESUME ANALYZER -->
+<section class="content-section" id="resume">
+
+    <div class="section-title-row">
+        <div>
+            <span class="section-tag">PRESENT YOUR POTENTIAL</span>
+            <h2>AI Resume Analyzer</h2>
+            <p>
+                Get intelligent feedback and improve your resume
+                for your desired career.
+            </p>
+        </div>
+    </div>
+
+    <article class="panel resume-analyzer-panel">
+
+        <div class="resume-upload-header">
+            <div class="future-icon">▤</div>
+            <div>
+                <h3>Analyze Your Resume with AI</h3>
+                <p>
+                    Upload your PDF resume to receive a resume score,
+                    skill-gap analysis and personalized improvement tips.
+                </p>
+            </div>
+        </div>
+
+        <form id="resumeAnalyzerForm" class="resume-form">
+
+            <div class="resume-form-group">
+                <label for="targetCareer">Target Career</label>
+                <input
+                    type="text"
+                    id="targetCareer"
+                    name="target_career"
+                    placeholder="e.g. Full Stack Developer"
+                    value=""
+                >
+                <small>
+                    Enter the career you want your resume to target.
+                </small>
+            </div>
+
+            <div class="resume-form-group">
+                <label for="resumeFile">Upload Resume (PDF)</label>
+
+                <input
+                    type="file"
+                    id="resumeFile"
+                    name="file"
+                    accept=".pdf,application/pdf"
+                    required
+                >
+
+                <small>PDF format only. Maximum file size: 5 MB.</small>
+            </div>
+
+            <div id="resumeFileName" class="resume-file-name">
+                No file selected
+            </div>
+
+            <button
+                type="submit"
+                id="analyzeResumeButton"
+                class="primary-button">
+                ✦ Analyze My Resume
+            </button>
+
+            <p id="resumeAnalysisStatus"
+               class="resume-analysis-status"
+               aria-live="polite">
+            </p>
+
+        </form>
+
+        <div id="resumeAnalysisResults"
+             class="resume-analysis-results"
+             aria-live="polite">
+        </div>
+
+    </article>
+
+</section>
+
+
+        <!-- WHAT-IF SIMULATOR -->
+
+<section class="content-section" id="simulator">
+
+    <div class="section-title-row">
+        <div>
+            <span class="section-eyebrow">CAREER EXPLORATION</span>
+            <h2>What-If Career Simulator</h2>
+            <p>Discover how learning new skills can improve your career readiness.</p>
+        </div>
+    </div>
+
+    <div class="simulator-layout">
+
+        <article class="panel simulator-form-panel">
+            <div class="simulator-heading">
+                <div class="simulator-icon">⇄</div>
+                <div>
+                    <h3>Build your future scenario</h3>
+                    <p>Choose a career and the skills you plan to learn.</p>
+                </div>
+            </div>
+
+            <form id="whatIfForm">
+
+                <div class="simulator-field">
+                    <label for="whatIfCareer">Target career</label>
+                    <input
+                        type="text"
+                        id="whatIfCareer"
+                        value="Full Stack Developer"
+                        placeholder="e.g. Full Stack Developer"
+                        required
+                    >
+                </div>
+
+                <div class="simulator-field">
+                    <label for="whatIfSkills">Skills you want to learn</label>
+                    <textarea
+                        id="whatIfSkills"
+                        rows="4"
+                        placeholder="e.g. SQL, Problem Solving, React.js"
+                        required
+                    ></textarea>
+                    <small>Separate each skill with a comma.</small>
+                </div>
+
+                <button type="submit" id="whatIfButton" class="simulator-submit-btn">
+                    <span>⇄</span> Simulate My Career Growth
+                </button>
+
+                <p id="whatIfStatus" class="simulator-status" aria-live="polite"></p>
+
+            </form>
+        </article>
+
+        <article class="panel simulator-result-panel" id="whatIfResult">
+
+            <div class="simulator-empty-state">
+                <div class="simulator-result-icon">↗</div>
+                <h3>Your future career potential</h3>
+                <p>
+                    Your simulation results will appear here.
+                    Explore how new skills can improve your career compatibility.
+                </p>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <a href="index.html" class="brand">
+                ✦ CareerPilot <span>AI</span>
+            </a>
+
+            <p>Discover. Compare. Learn. Grow.</p>
+
+            <span>© 2026 CareerPilot AI</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- MOBILE SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- DASHBOARD JAVASCRIPT -->
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
+```

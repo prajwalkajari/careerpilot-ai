@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d1b">
+
+    <title>AI Career Mentor | CareerPilot AI</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/mentor.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="mentor-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">✦</span>
+            CareerPilot <span>AI</span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html#overview" class="nav-item">
+                <span>⌂</span> Overview
+            </a>
+
+            <a href="dashboard.html#career-dna" class="nav-item">
+                <span>✧</span> Career DNA
+            </a>
+
+            <a href="dashboard.html#careers" class="nav-item">
+                <span>◈</span> Explore Careers
+            </a>
+
+            <a href="dashboard.html#skills" class="nav-item">
+                <span>⌁</span> Skill Gap Analysis
+            </a>
+
+            <a href="roadmap.html" class="nav-item">
+                <span>↗</span> My Roadmap
+            </a>
+
+            <a href="mentor.html" class="nav-item active">
+                <span>✦</span> AI Career Mentor
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="dashboard.html" class="nav-item">
+                <span>←</span> Back to Dashboard
+            </a>
+
+            <button class="logout-button" id="logoutButton" type="button">
+                <span>↪</span> Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle"
+                type="button" aria-label="Open menu">
+                ☰
+            </button>
+
+            <div class="breadcrumb">
+                Workspace <span>/</span> AI Career Mentor
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="status-badge">
+                    <span></span> AI Mentor Online
+                </div>
+
+                <div class="user-avatar" id="userAvatar">ST</div>
+
+            </div>
+
+        </header>
+
+        <!-- MENTOR HEADER -->
+        <section class="mentor-welcome">
+
+            <div class="mentor-welcome-content">
+
+                <span class="section-tag">
+                    YOUR INTELLIGENT CAREER COMPANION
+                </span>
+
+                <h1>Meet Your AI Career Mentor <span>✦</span></h1>
+
+                <p>
+                    Get personalized career guidance, build job-ready
+                    skills and take confident steps towards your future.
+                </p>
+
+            </div>
+
+            <div class="mentor-visual">
+                <div class="mentor-orbit orbit-one"></div>
+                <div class="mentor-orbit orbit-two"></div>
+                <div class="mentor-ai-icon">✦</div>
+            </div>
+
+        </section>
+
+        <!-- CHAT WORKSPACE -->
+        <section class="mentor-workspace">
+
+            <div class="chat-panel">
+
+                <!-- CHAT HEADER -->
+                <div class="chat-panel-header">
+
+                    <div class="mentor-profile">
+
+                        <div class="mentor-avatar">✦</div>
+
+                        <div>
+                            <h3>CareerPilot AI</h3>
+                            <span class="mentor-online">
+                                <i></i> Powered by Gemini AI
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <button type="button"
+                        id="clearChatButton"
+                        class="clear-chat-button">
+                        ↻ New Chat
+                    </button>
+
+                </div>
+
+                <!-- CHAT MESSAGES -->
+                <div class="chat-messages" id="chatMessages">
+
+                    <div class="message assistant-message">
+
+                        <div class="message-avatar">✦</div>
+
+                        <div class="message-content">
+
+                            <strong>CareerPilot AI</strong>
+
+                            <div class="message-body">
+
+                                <p>👋 Hello! Welcome to your AI Career Mentor.</p>
+
+                                <p>
+                                    I'm here to help you discover career
+                                    opportunities, improve your skills,
+                                    prepare for interviews and build your
+                                    professional future.
+                                </p>
+
+                                <p>
+                                    <strong>What would you like help with today?</strong>
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SUGGESTED QUESTIONS -->
+                <div class="mentor-suggestions-section">
+
+                    <span class="suggestions-heading">
+                        SUGGESTED QUESTIONS
+                    </span>
+
+                    <div class="suggestions">
+
+                        <button type="button"
+                            class="suggestion-btn"
+                            data-question="How can I become a Full Stack Developer?">
+                            <span>💻</span>
+                            Become a Full Stack Developer
+                        </button>
+
+                        <button type="button"
+                            class="suggestion-btn"
+                            data-question="Create a learning plan for Artificial Intelligence.">
+                            <span>🤖</span>
+                            AI Learning Plan
+                        </button>
+
+                        <button type="button"
+                            class="suggestion-btn"
+                            data-question="How should I prepare for technical interviews?">
+                            <span>🎯</span>
+                            Interview Preparation
+                        </button>
+
+                        <button type="button"
+                            class="suggestion-btn"
+                            data-question="What skills should I learn to get my first job?">
+                            <span>🚀</span>
+                            Job-Ready Skills
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- MESSAGE INPUT -->
+                <form id="mentorForm" class="mentor-input-area">
+
+                    <div class="mentor-input-wrapper">
+
+                        <input
+                            type="text"
+                            id="mentorInput"
+                            placeholder="Ask your AI mentor anything..."
+                            autocomplete="off"
+                            required
+                        >
+
+                        <button type="submit" id="sendBtn">
+                            Send <span>↑</span>
+                        </button>
+
+                    </div>
+
+                    <p class="mentor-disclaimer">
+                        ✦ CareerPilot AI can make mistakes. Verify
+                        important career and education decisions.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+
+            <a href="dashboard.html" class="brand">
+                ✦ CareerPilot <span>AI</span>
+            </a>
+
+            <p>Discover. Compare. Learn. Grow.</p>
+
+            <span>© 2026 CareerPilot AI</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<script src="js/mentor.js"></script>
+
+</body>
+</html>

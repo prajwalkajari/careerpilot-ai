@@ -1,0 +1,514 @@
+
+/* =========================================
+   CAREERPILOT AI - PREMIUM ASSESSMENT
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #090d1b;
+    --surface: #11182b;
+    --surface-light: #171f36;
+    --purple: #a78bfa;
+    --purple-dark: #8b5cf6;
+    --blue: #60a5fa;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.15);
+    --green: #34d399;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.13), transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.10), transparent 30%),
+        var(--bg);
+}
+
+/* HEADER */
+
+.assessment-header {
+    width: 100%;
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: rgba(9, 13, 27, 0.85);
+    backdrop-filter: blur(16px);
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.back-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: var(--purple);
+}
+
+/* MAIN CONTAINER */
+
+.assessment-container {
+    width: min(850px, 92%);
+    margin: 55px auto 80px;
+}
+
+/* HEADING */
+
+.assessment-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 15px;
+}
+
+.assessment-heading h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 5vw, 43px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.assessment-heading h1 span {
+    background: linear-gradient(90deg, #a78bfa, #60a5fa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.assessment-heading p {
+    max-width: 590px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* PROGRESS */
+
+.progress-container {
+    padding: 22px 25px;
+    margin-bottom: 25px;
+    background: rgba(17, 24, 43, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#stepLabel {
+    color: var(--text);
+}
+
+#progressPercent {
+    color: var(--purple);
+}
+
+.progress-track {
+    height: 8px;
+    background: #252e45;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 20%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #8b5cf6, #60a5fa);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.45);
+    transition: width 0.4s ease;
+}
+
+/* FORM CARD */
+
+#assessmentForm {
+    padding: 35px;
+    background: linear-gradient(
+        145deg,
+        rgba(20, 28, 49, 0.97),
+        rgba(14, 20, 37, 0.97)
+    );
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* STEPS */
+
+.assessment-step {
+    display: none;
+    animation: slideIn 0.35s ease;
+}
+
+.assessment-step.active {
+    display: block;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* STEP HEADING */
+
+.step-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.step-number {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    color: #d8c8ff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    background: linear-gradient(
+        135deg,
+        rgba(139, 92, 246, 0.25),
+        rgba(96, 165, 250, 0.15)
+    );
+    border: 1px solid rgba(167, 139, 250, 0.3);
+}
+
+.step-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    margin-bottom: 6px;
+}
+
+.step-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* LABELS */
+
+#assessmentForm > .assessment-step > label {
+    display: block;
+    margin: 22px 0 10px;
+    color: #dbe4f2;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.assessment-step h3 {
+    margin: 30px 0 17px;
+    color: #e2e8f0;
+    font-size: 16px;
+}
+
+/* INPUTS AND SELECTS */
+
+.assessment-step input[type="text"],
+.assessment-step input[type="number"],
+.assessment-step select {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    outline: none;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    background: #0c1325;
+    border: 1px solid #29344d;
+    border-radius: 11px;
+    transition: 0.25s;
+}
+
+.assessment-step input::placeholder {
+    color: #64748b;
+}
+
+.assessment-step select {
+    cursor: pointer;
+}
+
+.assessment-step select option {
+    background: #11182b;
+    color: white;
+}
+
+.assessment-step input:focus,
+.assessment-step select:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
+}
+
+/* CHOICE GRID */
+
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    margin-top: 15px;
+}
+
+.choice-card {
+    position: relative;
+    min-height: 59px;
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 500;
+    background: #111a2e;
+    border: 1px solid #29344d;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.choice-card:hover {
+    border-color: var(--purple);
+    background: rgba(139, 92, 246, 0.10);
+    transform: translateY(-2px);
+}
+
+.choice-card input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    margin-right: 12px;
+    accent-color: #a78bfa;
+    cursor: pointer;
+}
+
+.choice-card:has(input:checked) {
+    color: #e9ddff;
+    background: linear-gradient(
+        120deg,
+        rgba(139, 92, 246, 0.22),
+        rgba(96, 165, 250, 0.10)
+    );
+    border-color: var(--purple);
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.10);
+}
+
+/* NAVIGATION BUTTONS */
+
+.assessment-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 38px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.primary-btn,
+.secondary-btn {
+    min-width: 155px;
+    height: 49px;
+    padding: 0 22px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.primary-btn {
+    color: white;
+    background: linear-gradient(100deg, #8b5cf6, #6366f1);
+    border: none;
+    box-shadow: 0 7px 20px rgba(139, 92, 246, 0.2);
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.35);
+}
+
+.secondary-btn {
+    color: #cbd5e1;
+    background: #182238;
+    border: 1px solid #334155;
+}
+
+.secondary-btn:hover:not(:disabled) {
+    color: white;
+    border-color: var(--purple);
+}
+
+.secondary-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.primary-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+button[hidden] {
+    display: none !important;
+}
+
+/* MESSAGE */
+
+.assessment-message {
+    min-height: 22px;
+    margin-top: 18px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.assessment-message.error {
+    color: #f87171;
+}
+
+.assessment-message.success {
+    color: var(--green);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .assessment-header {
+        height: 65px;
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .back-link {
+        font-size: 12px;
+    }
+
+    .assessment-container {
+        margin-top: 35px;
+    }
+
+    .assessment-heading {
+        margin-bottom: 28px;
+    }
+
+    #assessmentForm {
+        padding: 23px 18px;
+        border-radius: 17px;
+    }
+
+    .progress-container {
+        padding: 18px;
+    }
+
+    .step-heading {
+        gap: 13px;
+        margin-bottom: 25px;
+    }
+
+    .step-number {
+        width: 46px;
+        height: 46px;
+        font-size: 15px;
+    }
+
+    .step-heading h2 {
+        font-size: 19px;
+    }
+
+    .choice-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .choice-card {
+        min-height: 54px;
+    }
+
+    .assessment-actions {
+        gap: 10px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        min-width: 0;
+        flex: 1;
+        padding: 0 12px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .assessment-header {
+        padding: 0 4%;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .back-link {
+        font-size: 11px;
+    }
+
+    .assessment-actions {
+        flex-wrap: wrap;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        min-width: 100%;
+    }
+}

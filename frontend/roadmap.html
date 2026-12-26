@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d1b">
+
+    <title>My Learning Roadmap | CareerPilot AI</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/roadmap.css">
+</head>
+
+<body class="roadmap-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">✦</span>
+            CareerPilot <span>AI</span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html#overview" class="nav-item">
+                <span>⌂</span> Overview
+            </a>
+
+            <a href="dashboard.html#career-dna" class="nav-item">
+                <span>✧</span> Career DNA
+            </a>
+
+            <a href="dashboard.html#careers" class="nav-item">
+                <span>◈</span> Explore Careers
+            </a>
+
+            <a href="dashboard.html#skills" class="nav-item">
+                <span>⌁</span> Skill Gap Analysis
+            </a>
+
+            <a href="roadmap.html" class="nav-item active">
+                <span>↗</span> My Roadmap
+            </a>
+
+            <a href="dashboard.html#mentor" class="nav-item">
+                <span>✦</span> AI Career Mentor
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="dashboard.html" class="nav-item">
+                <span>←</span> Back to Dashboard
+            </a>
+
+            <button class="logout-button" id="logoutButton" type="button">
+                <span>↪</span> Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open menu"
+                type="button"
+            >
+                ☰
+            </button>
+
+            <div class="breadcrumb">
+                Workspace <span>/</span> My Roadmap
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="status-badge">
+                    <span></span> Personalized Learning
+                </div>
+
+                <div class="user-avatar" id="userAvatar">
+                    ST
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section roadmap-welcome">
+
+            <div>
+                <span class="section-tag">
+                    YOUR PERSONAL GROWTH PLAN
+                </span>
+
+                <h1>My Learning Roadmap ✦</h1>
+
+                <p>
+                    A personalized 90-day plan to help you move
+                    towards your dream career.
+                </p>
+            </div>
+
+            <button
+                id="generateRoadmapButton"
+                class="primary-button roadmap-generate-button"
+                type="button"
+            >
+                ✦ Generate My Roadmap
+            </button>
+
+        </section>
+
+
+        <!-- ROADMAP MESSAGE -->
+        <div
+            id="roadmapMessage"
+            class="roadmap-message"
+            role="status"
+            aria-live="polite"
+        >
+            Loading your saved roadmap...
+        </div>
+
+
+        <!-- =========================================
+             ROADMAP CONTENT
+        ========================================== -->
+
+        <section id="roadmapContent" hidden>
+
+
+            <!-- ROADMAP OVERVIEW -->
+            <section class="roadmap-overview-grid">
+
+                <article class="panel roadmap-summary-card">
+
+                    <span class="section-tag">
+                        YOUR TARGET CAREER
+                    </span>
+
+                    <h2 id="targetCareer">Loading...</h2>
+
+                    <p>Your personalized career destination.</p>
+
+                </article>
+
+
+                <article class="panel roadmap-summary-card">
+
+                    <span class="section-tag">
+                        ROADMAP DURATION
+                    </span>
+
+                    <h2 id="roadmapDuration">90 Days</h2>
+
+                    <p>Structured learning journey.</p>
+
+                </article>
+
+
+                <article class="panel roadmap-summary-card">
+
+                    <span class="section-tag">
+                        TASKS COMPLETED
+                    </span>
+
+                    <h2>
+                        <span id="completedTasks">0</span>
+                        /
+                        <span id="totalTasks">0</span>
+                    </h2>
+
+                    <p>Keep moving forward.</p>
+
+                </article>
+
+            </section>
+
+
+            <!-- ROADMAP PROGRESS -->
+            <article class="panel roadmap-progress-panel">
+
+                <div class="roadmap-progress-heading">
+
+                    <div>
+
+                        <span class="section-tag">
+                            YOUR LEARNING PROGRESS
+                        </span>
+
+                        <h2>Every step brings you closer</h2>
+
+                    </div>
+
+                    <strong id="progressPercentage">0%</strong>
+
+                </div>
+
+
+                <div class="roadmap-progress-track">
+
+                    <div
+                        class="roadmap-progress-fill"
+                        id="progressFill"
+                    ></div>
+
+                </div>
+
+                <p id="progressDescription">
+                    You have not completed any tasks yet.
+                    Start learning today!
+                </p>
+
+            </article>
+
+
+            <!-- =========================================
+                 ACHIEVEMENT CENTER
+            ========================================== -->
+
+            <section class="roadmap-achievements-section">
+
+                <div class="section-title-row">
+
+                    <div>
+
+                        <span class="section-tag">
+                            YOUR ACHIEVEMENTS
+                        </span>
+
+                        <h2>Milestone Achievement Center</h2>
+
+                        <p>
+                            Every completed task takes you closer
+                            to your goals.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="roadmap-achievements-grid"
+                    id="roadmapAchievements"
+                >
+
+                    <article
+                        class="achievement-card locked"
+                        data-milestone="25"
+                    >
+
+                        <div class="achievement-icon">🌱</div>
+
+                        <div class="achievement-info">
+
+                            <h3>First Steps</h3>
+
+                            <p>
+                                Complete 25% of your roadmap.
+                            </p>
+
+                            <span class="achievement-status">
+                                Locked
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <article
+                        class="achievement-card locked"
+                        data-milestone="50"
+                    >
+
+                        <div class="achievement-icon">⚡</div>
+
+                        <div class="achievement-info">
+
+                            <h3>Halfway Hero</h3>
+
+                            <p>
+                                Complete 50% of your roadmap.
+                            </p>
+
+                            <span class="achievement-status">
+                                Locked
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <article
+                        class="achievement-card locked"
+                        data-milestone="75"
+                    >
+
+                        <div class="achievement-icon">🏆</div>
+
+                        <div class="achievement-info">
+
+                            <h3>Almost There</h3>
+
+                            <p>
+                                Complete 75% of your roadmap.
+                            </p>
+
+                            <span class="achievement-status">
+                                Locked
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <article
+                        class="achievement-card locked"
+                        data-milestone="100"
+                    >
+
+                        <div class="achievement-icon">👑</div>
+
+                        <div class="achievement-info">
+
+                            <h3>Roadmap Champion</h3>
+
+                            <p>
+                                Complete your entire learning roadmap.
+                            </p>
+
+                            <span class="achievement-status">
+                                Locked
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                 COMPLETION CERTIFICATE
+            ========================================== -->
+
+            <section
+                class="roadmap-certificate-section"
+                id="certificateSection"
+                hidden
+            >
+
+                <div class="section-title-row">
+
+                    <div>
+
+                        <span class="section-tag">
+                            YOUR FINAL ACHIEVEMENT
+                        </span>
+
+                        <h2>Your Career Achievement Certificate</h2>
+
+                        <p>
+                            You've completed your personalized
+                            learning journey!
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <article
+                    class="certificate-card"
+                    id="certificateCard"
+                >
+
+                    <div class="certificate-border">
+
+
+                        <!-- CERTIFICATE HEADER -->
+                        <div class="certificate-top">
+
+                            <span class="certificate-brand">
+                                ✦ CAREERPILOT AI
+                            </span>
+
+                            <span class="certificate-award">
+                                ✧ CERTIFICATE OF COMPLETION ✧
+                            </span>
+
+                        </div>
+
+
+                        <!-- CERTIFICATE DETAILS -->
+                        <div class="certificate-content">
+
+                            <span class="certificate-subtitle">
+                                THIS CERTIFICATE IS PROUDLY PRESENTED TO
+                            </span>
+
+                            <h2 id="certificateStudentName">
+                                Student Name
+                            </h2>
+
+                            <div class="certificate-divider"></div>
+
+                            <p>
+                                For successfully completing the
+                                personalized learning roadmap and
+                                demonstrating dedication, consistency,
+                                and commitment towards professional growth.
+                            </p>
+
+                            <span class="certificate-career-label">
+                                TARGET CAREER
+                            </span>
+
+                            <h3 id="certificateCareer">
+                                Full Stack Developer
+                            </h3>
+
+
+                            <!-- CERTIFICATE FOOTER DETAILS -->
+                            <div class="certificate-footer">
+
+                                <div>
+
+                                    <span>COMPLETION DATE</span>
+
+                                    <strong id="certificateDate">
+                                        --
+                                    </strong>
+
+                                </div>
+
+
+                                <div>
+
+                                    <span>CERTIFICATE ID</span>
+
+                                    <strong id="certificateId">
+                                        CPAI-000000
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- QR VERIFICATION -->
+                        <div class="certificate-qr-section">
+
+                            <div id="certificateQr"></div>
+
+                            <div class="certificate-qr-text">
+
+                                <strong>
+                                    VERIFY THIS CERTIFICATE
+                                </strong>
+
+                                <span>
+                                    Scan the QR code to verify authenticity
+                                </span>
+
+                                <span>
+                                    Official CareerPilot AI Verification
+                                </span>
+
+                            </div>
+
+                        </div>
+
+<!-- OFFICIAL SIGNATURE & ACHIEVEMENT SEAL -->
+<div class="certificate-signature-row">
+
+    <div class="certificate-signature">
+        <span class="signature-script">CareerPilot AI</span>
+        <div class="signature-line"></div>
+        <strong>AUTHORIZED SIGNATORY</strong>
+        <span>CareerPilot AI Certification</span>
+    </div>
+
+    <div class="certificate-seal">
+        <div class="seal-inner">
+            <span>✦</span>
+            <strong>VERIFIED</strong>
+            <span>ACHIEVEMENT</span>
+            <span class="seal-star">★</span>
+        </div>
+    </div>
+
+</div>
+                        <!-- CERTIFICATE BOTTOM -->
+                        <div class="certificate-bottom">
+
+                            <span>
+                                DISCOVER. COMPARE. LEARN. GROW.
+                            </span>
+
+                            <span>
+                                CAREERPILOT AI
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- CERTIFICATE ACTION BUTTONS -->
+                <div class="certificate-action-buttons">
+
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="downloadCertificateButton"
+                    >
+                        ↓ Download Certificate
+                    </button>
+
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="verifyCertificateButton"
+                    >
+                        ✓ Verify Certificate
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                 WEEKLY PERFORMANCE ANALYTICS
+            ========================================== -->
+
+            <section class="roadmap-analytics-section">
+
+                <div class="section-title-row">
+
+                    <div>
+
+                        <span class="section-tag">
+                            YOUR PERFORMANCE
+                        </span>
+
+                        <h2>Weekly Learning Analytics</h2>
+
+                        <p>
+                            Track how consistently you complete
+                            your weekly learning tasks.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <article class="panel roadmap-analytics-panel">
+
+                    <div class="analytics-weekly-heading">
+
+                        <div>
+
+                            <span class="section-tag">
+                                PERFORMANCE INSIGHTS
+                            </span>
+
+                            <h3>Your Career Analytics</h3>
+
+                            <p>
+                                Track your learning consistency,
+                                weekly achievements, and overall growth.
+                            </p>
+
+                        </div>
+
+                        <span class="analytics-weekly-icon">
+                            📊
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="analytics-weekly-list"
+                        id="analyticsWeeklyList"
+                    >
+
+                        <div class="analytics-empty-state">
+
+                            <div class="analytics-empty-icon">
+                                📈
+                            </div>
+
+                            <h4>
+                                Your learning journey starts here
+                            </h4>
+
+                            <p>
+                                Generate your roadmap to see weekly
+                                progress, completed tasks and
+                                performance statistics.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- =========================================
+                 PRACTICAL PROJECT
+            ========================================== -->
+
+            <section class="roadmap-project-section">
+
+                <article class="panel roadmap-project-card">
+
+                    <div class="roadmap-project-icon">
+                        🚀
+                    </div>
+
+                    <div>
+
+                        <span class="section-tag">
+                            YOUR PRACTICAL MILESTONE
+                        </span>
+
+                        <h2 id="projectTitle">
+                            Your Career Project
+                        </h2>
+
+                        <p>
+                            Apply your learning by building a practical
+                            project related to your target career.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- =========================================
+                 12-WEEK LEARNING PLAN
+            ========================================== -->
+
+            <section class="roadmap-weeks-section">
+
+                <div class="section-title-row">
+
+                    <div>
+
+                        <span class="section-tag">
+                            YOUR STEP-BY-STEP JOURNEY
+                        </span>
+
+                        <h2>Your 12-Week Learning Plan</h2>
+
+                        <p>
+                            Expand a week to view tasks, open learning
+                            resources and track your progress.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="roadmapWeeks"
+                    class="roadmap-weeks"
+                ></div>
+
+            </section>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <a href="dashboard.html" class="brand">
+                ✦ CareerPilot <span>AI</span>
+            </a>
+
+            <p>Discover. Compare. Learn. Grow.</p>
+
+            <span>© 2026 CareerPilot AI</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- MOBILE SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/roadmap.js"></script>
+
+</body>
+</html>

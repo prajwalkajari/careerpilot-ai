@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d1b">
+
+    <title>Certificate Verification | CareerPilot AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 35px 18px;
+            font-family: "DM Sans", sans-serif;
+            color: #f8fafc;
+            background: #090d1b;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .brand {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .brand span {
+            color: #a78bfa;
+        }
+
+        .portal {
+            margin-top: 7px;
+            color: #94a3b8;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .card {
+            padding: 40px;
+            border: 1px solid rgba(167, 139, 250, 0.25);
+            border-radius: 20px;
+            background: linear-gradient(145deg, #171d35, #0d1224);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .status-icon {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: rgba(34, 197, 94, 0.12);
+            border: 2px solid #22c55e;
+            color: #4ade80;
+            font-size: 35px;
+        }
+
+        .status-icon.invalid {
+            background: rgba(239, 68, 68, 0.12);
+            border-color: #ef4444;
+            color: #f87171;
+        }
+
+        h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 29px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .status-banner {
+            padding: 15px;
+            margin-bottom: 28px;
+            border-radius: 10px;
+            text-align: center;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            color: #4ade80;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .status-banner.invalid {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.35);
+            color: #f87171;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 25px;
+            color: #c4b5fd;
+        }
+
+        .details-heading {
+            margin-bottom: 18px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 19px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .detail-box {
+            padding: 18px;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.035);
+            min-width: 0;
+        }
+
+        .detail-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .id-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .footer {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(148, 163, 184, 0.15);
+            text-align: center;
+        }
+
+        .footer-brand {
+            color: #c4b5fd;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+        }
+
+        .footer-note {
+            margin-top: 8px;
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* BUTTONS - MAIN PAGE */
+
+        .action-buttons {
+            display: flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            position: relative;
+            z-index: 9999;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        .btn {
+            display: inline-block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-family: "DM Sans", sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            min-width: 160px;
+        }
+
+        .primary-btn {
+            color: white;
+            background: linear-gradient(135deg, #7c3aed, #6366f1);
+        }
+
+        .secondary-btn {
+            color: #e2e8f0;
+            background: #1e293b;
+            border: 1px solid #475569;
+        }
+
+        .btn:hover {
+            opacity: 0.88 !important;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .card {
+                padding: 25px 18px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .id-row {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .action-buttons .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="wrapper">
+
+        <header class="brand-header">
+            <div class="brand">
+                CAREERPILOT <span>AI</span>
+            </div>
+
+            <div class="portal">
+                OFFICIAL CERTIFICATE VERIFICATION PORTAL
+            </div>
+        </header>
+
+        <section class="card">
+
+            <div class="status-icon" id="statusIcon">✓</div>
+
+            <h1 id="verificationHeading">
+                Verifying Certificate
+            </h1>
+
+            <p class="subtitle" id="verificationSubtitle">
+                Please wait while we verify your certificate.
+            </p>
+
+            <div class="status-banner" id="statusBanner">
+                Checking certificate authenticity...
+            </div>
+
+            <div class="loading" id="loadingMessage">
+                Loading certificate details...
+            </div>
+
+            <div id="certificateDetails" hidden>
+
+                <h2 class="details-heading">
+                    Certificate Information
+                </h2>
+
+                <div class="details-grid">
+
+                    <div class="detail-box">
+                        <span class="detail-label">Student Name</span>
+                        <span class="detail-value" id="studentName">--</span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="detail-label">Target Career</span>
+                        <span class="detail-value" id="targetCareer">--</span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="detail-label">Issue Date</span>
+                        <span class="detail-value" id="issueDate">--</span>
+                    </div>
+
+                    <div class="detail-box full-width">
+                        <span class="detail-label">Certificate ID</span>
+
+                        <div class="id-row">
+                            <span class="detail-value" id="certificateId">--</span>
+
+                            <button
+                                class="btn secondary-btn"
+                                type="button"
+                                onclick="copyCertificateId()">
+                                Copy ID
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <footer class="footer">
+                <div class="footer-brand">CareerPilot AI</div>
+
+                <p class="footer-note">
+                    AI-Powered Personalized Career Counselling Platform.
+                    <br>
+                    Official Certificate Verification Record.
+                </p>
+            </footer>
+
+        </section>
+
+        <!-- VISIBLE ACTION BUTTONS -->
+
+        <div class="action-buttons" id="actionButtons">
+
+            <button
+                class="btn primary-btn"
+                id="printButton"
+                type="button"
+                onclick="printVerification()">
+                Print Verification
+            </button>
+
+            <button
+                class="btn secondary-btn"
+                type="button"
+                onclick="verifyCertificate()">
+                Verify Again
+            </button>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        const certificateId = new URLSearchParams(
+            window.location.search
+        ).get("id");
+
+        const statusIcon = document.getElementById("statusIcon");
+        const heading = document.getElementById("verificationHeading");
+        const subtitle = document.getElementById("verificationSubtitle");
+        const statusBanner = document.getElementById("statusBanner");
+        const loadingMessage = document.getElementById("loadingMessage");
+        const certificateDetails = document.getElementById("certificateDetails");
+
+        let certificateIsValid = false;
+
+        /* VERIFY CERTIFICATE */
+
+        function showInvalid(message) {
+
+            certificateIsValid = false;
+
+            statusIcon.textContent = "✕";
+            statusIcon.classList.add("invalid");
+
+            heading.textContent = "Certificate Invalid";
+
+            subtitle.textContent =
+                "This certificate could not be verified.";
+
+            statusBanner.textContent =
+                message || "This certificate is invalid or does not exist.";
+
+            statusBanner.classList.add("invalid");
+
+            loadingMessage.hidden = true;
+            certificateDetails.hidden = true;
+        }
+
+        function formatDate(value) {
+
+            if (!value) return "--";
+
+            const date = new Date(value);
+
+            if (isNaN(date.getTime())) return "--";
+
+            return date.toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+        }
+
+        async function verifyCertificate() {
+
+            certificateIsValid = false;
+
+            if (!certificateId) {
+                showInvalid("No certificate ID was provided.");
+                return;
+            }
+
+            loadingMessage.hidden = false;
+            loadingMessage.textContent = "Verifying certificate...";
+            certificateDetails.hidden = true;
+
+            try {
+
+                const response = await fetch(
+                    `${window.location.origin}/api/certificates/verify/${encodeURIComponent(certificateId)}`,
+                    {
+                        method: "GET",
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to contact the verification server.");
+                }
+
+                const data = await response.json();
+
+                if (!data.valid) {
+                    showInvalid(data.message);
+                    return;
+                }
+
+                certificateIsValid = true;
+
+                statusIcon.textContent = "✓";
+                statusIcon.classList.remove("invalid");
+
+                heading.textContent = "Certificate Verified";
+
+                subtitle.textContent =
+                    "This certificate has been successfully verified by CareerPilot AI.";
+
+                statusBanner.textContent =
+                    "✓ VERIFIED — This is an authentic CareerPilot AI certificate.";
+
+                statusBanner.classList.remove("invalid");
+
+                document.getElementById("studentName").textContent =
+                    data.student_name || "--";
+
+                document.getElementById("targetCareer").textContent =
+                    data.target_career || "--";
+
+                document.getElementById("issueDate").textContent =
+                    formatDate(data.issued_at);
+
+                document.getElementById("certificateId").textContent =
+                    data.certificate_id || certificateId;
+
+                loadingMessage.hidden = true;
+                certificateDetails.hidden = false;
+
+            } catch (error) {
+
+                console.error(error);
+                showInvalid(error.message);
+            }
+        }
+
+        /* COPY CERTIFICATE ID */
+
+        async function copyCertificateId() {
+
+            const id = document.getElementById("certificateId").textContent;
+
+            if (!id || id === "--") return;
+
+            try {
+
+                await navigator.clipboard.writeText(id);
+                alert("Certificate ID copied successfully!");
+
+            } catch (error) {
+
+                alert("Unable to copy. Please select and copy the ID manually.");
+            }
+        }
+
+        /* ESCAPE HTML */
+
+        function escapeHTML(value) {
+
+            return String(value).replace(/[&<>"']/g, character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[character]);
+        }
+
+        /* PRINT VERIFICATION */
+
+        function printVerification() {
+
+            if (!certificateIsValid) {
+                alert("Please wait until the certificate is successfully verified.");
+                return;
+            }
+
+            const student = document.getElementById("studentName").textContent;
+            const career = document.getElementById("targetCareer").textContent;
+            const date = document.getElementById("issueDate").textContent;
+            const id = document.getElementById("certificateId").textContent;
+
+            const printWindow = window.open(
+                "",
+                "_blank",
+                "width=850,height=650"
+            );
+
+            if (!printWindow) {
+                alert("Please allow pop-ups for this website and try again.");
+                return;
+            }
+
+            const printHTML = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <title>CareerPilot AI Certificate Verification</title>
+
+                    <style>
+                        @page {
+                            size: A4 portrait;
+                            margin: 15mm;
+                        }
+
+                        * {
+                            box-sizing: border-box;
+                        }
+
+                        html, body {
+                            margin: 0;
+                            padding: 0;
+                            width: 100%;
+                            font-family: Arial, sans-serif;
+                            color: #172033;
+                            background: #ffffff;
+                        }
+
+                        .sheet {
+                            width: 100%;
+                            border: 2px solid #6d28d9;
+                            padding: 28px;
+                            text-align: center;
+                        }
+
+                        .brand {
+                            font-size: 25px;
+                            font-weight: bold;
+                            color: #172033;
+                        }
+
+                        .brand span {
+                            color: #6d28d9;
+                        }
+
+                        .portal {
+                            margin-top: 7px;
+                            font-size: 10px;
+                            letter-spacing: 2px;
+                            color: #64748b;
+                        }
+
+                        .divider {
+                            height: 2px;
+                            background: #6d28d9;
+                            margin: 22px 0;
+                        }
+
+                        .check {
+                            width: 58px;
+                            height: 58px;
+                            line-height: 58px;
+                            margin: 0 auto 12px;
+                            border-radius: 50%;
+                            background: #dcfce7;
+                            color: #15803d;
+                            font-size: 32px;
+                            font-weight: bold;
+                        }
+
+                        h1 {
+                            margin: 10px 0;
+                            font-size: 25px;
+                            color: #166534;
+                        }
+
+                        .subtitle {
+                            color: #64748b;
+                            font-size: 12px;
+                            margin-bottom: 25px;
+                            line-height: 1.5;
+                        }
+
+                        h2 {
+                            text-align: left;
+                            font-size: 16px;
+                            margin-bottom: 12px;
+                        }
+
+                        table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            table-layout: fixed;
+                            text-align: left;
+                        }
+
+                        td {
+                            border: 1px solid #cbd5e1;
+                            padding: 14px;
+                            font-size: 12px;
+                            overflow-wrap: anywhere;
+                        }
+
+                        td:first-child {
+                            width: 35%;
+                            background: #f1f5f9;
+                            font-weight: bold;
+                            color: #475569;
+                        }
+
+                        td:last-child {
+                            font-weight: bold;
+                            color: #172033;
+                        }
+
+                        .notice {
+                            margin-top: 25px;
+                            padding: 14px;
+                            background: #f0fdf4;
+                            border: 1px solid #86efac;
+                            color: #166534;
+                            font-size: 11px;
+                            line-height: 1.6;
+                        }
+
+                        .footer {
+                            margin-top: 28px;
+                            padding-top: 15px;
+                            border-top: 1px solid #cbd5e1;
+                            color: #64748b;
+                            font-size: 10px;
+                            line-height: 1.6;
+                        }
+
+                        @media print {
+                            html, body {
+                                width: 100%;
+                                height: auto;
+                                overflow: visible;
+                            }
+
+                            .sheet {
+                                break-inside: avoid;
+                                page-break-inside: avoid;
+                            }
+                        }
+                    </style>
+                </head>
+
+                <body>
+                    <main class="sheet">
+
+                        <div class="brand">
+                            CAREERPILOT <span>AI</span>
+                        </div>
+
+                        <div class="portal">
+                            OFFICIAL CERTIFICATE VERIFICATION
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="check">✓</div>
+
+                        <h1>CERTIFICATE VERIFIED</h1>
+
+                        <p class="subtitle">
+                            This certificate has been successfully verified
+                            by the CareerPilot AI verification system.
+                        </p>
+
+                        <h2>Certificate Information</h2>
+
+                        <table>
+                            <tr>
+                                <td>Student Name</td>
+                                <td>${escapeHTML(student)}</td>
+                            </tr>
+                            <tr>
+                                <td>Target Career</td>
+                                <td>${escapeHTML(career)}</td>
+                            </tr>
+                            <tr>
+                                <td>Issue Date</td>
+                                <td>${escapeHTML(date)}</td>
+                            </tr>
+                            <tr>
+                                <td>Certificate ID</td>
+                                <td>${escapeHTML(id)}</td>
+                            </tr>
+                        </table>
+
+                        <div class="notice">
+                            ✓ AUTHENTIC CERTIFICATE<br>
+                            This certificate ID is currently valid in the
+                            CareerPilot AI verification database.
+                        </div>
+
+                        <div class="footer">
+                            <strong>CareerPilot AI</strong><br>
+                            AI-Powered Personalized Career Counselling Platform<br>
+                            Official Certificate Verification Record
+                        </div>
+
+                    </main>
+                </body>
+                </html>
+            `;
+
+            printWindow.document.open();
+            printWindow.document.write(printHTML);
+            printWindow.document.close();
+
+            printWindow.onload = function () {
+                printWindow.focus();
+                printWindow.print();
+            };
+        }
+
+        /* START VERIFICATION */
+
+        verifyCertificate();
+
+    </script>
+
+</body>
+</html>

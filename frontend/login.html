@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | CareerPilot AI</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <main class="auth-container">
+
+        <section class="auth-left">
+            <a href="index.html" class="brand">
+                <span class="brand-icon">✦</span>
+                CareerPilot <span>AI</span>
+            </a>
+
+            <div class="hero-content">
+                <span class="eyebrow">YOUR FUTURE STARTS HERE</span>
+                <h1>Navigate your career with <span>confidence.</span></h1>
+                <p>
+                    Discover your potential, explore career paths,
+                    and build a roadmap designed around your goals.
+                </p>
+
+                <div class="feature-list">
+                    <div>✦ AI-powered career recommendations</div>
+                    <div>✦ Personalized skill gap analysis</div>
+                    <div>✦ Smart learning roadmaps</div>
+                </div>
+            </div>
+
+            <p class="copyright">© 2026 CareerPilot AI. All rights reserved.</p>
+        </section>
+
+        <section class="auth-right">
+            <div class="auth-card">
+
+                <div class="mobile-brand">✦ CareerPilot AI</div>
+
+                <span class="eyebrow">WELCOME BACK</span>
+                <h2>Sign in to your account</h2>
+                <p class="auth-subtitle">
+                    Continue your journey towards your dream career.
+                </p>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <div id="loginMessage" class="message" role="alert"></div>
+
+                    <button type="submit" id="loginButton" class="auth-button">
+                        Sign In <span>→</span>
+                    </button>
+
+                </form>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <a href="register.html">Create account</a>
+                </p>
+
+                <a href="index.html" class="back-home">← Back to Home</a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
